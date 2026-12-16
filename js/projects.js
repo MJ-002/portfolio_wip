@@ -1,12 +1,18 @@
 /*
   작품 데이터 편집 안내
-  - category는 illustration / book / motion / illust 중 하나를 사용하세요.
-  - image 경로는 images 폴더에 넣은 파일명으로 바꾸세요.
-  - galleryImages에는 상세 페이지에 추가로 보여줄 이미지 경로를 입력하세요.
+  - id는 주소창에 들어가는 이름입니다. 영어 소문자, 숫자, 하이픈(-)만 쓰세요. (예: "the-oven-exodus")
+    예전에 쓰던 id가 있으면 oldIds에 남겨 두면 예전 주소도 계속 열립니다.
+  - category는 illust / book / motion / brand 중 하나를 사용하세요. (메인 화면 필터 버튼과 같아야 합니다)
+  - categoryLabel은 카드와 상세 페이지에 보이는 분야 이름입니다.
+  - thumbnail은 작품 목록 카드 이미지입니다. images 폴더에 넣은 파일명으로 바꾸세요.
+  - 상세 페이지에는 대표 이미지 없이, 아래 순서대로 바로 보여 줍니다: 플립북 → 영상(videos) → 이미지(galleryImages)
+  - galleryImages에는 상세 페이지에 보여줄 이미지 경로를 순서대로 입력하세요. 없으면 [] 로 두면 됩니다.
+  - videos에는 상세 페이지에 보여줄 mp4 영상 경로를 입력하세요. (선택)
+  - "TODO" 표시가 있는 곳은 확인이 필요한 내용입니다. 확인 후 TODO 주석을 지워 주세요.
 
-  [그림책 플립북]
-  category가 "book"인 작품에 flipbook 항목을 넣으면 상세 페이지에 책 넘기기 뷰어가 나타납니다.
-  flipbook이 없는 작품은 기존 상세 페이지 디자인(hero + galleryImages)이 그대로 보입니다.
+  [플립북]
+  분야(category)와 상관없이 어떤 작품이든 flipbook 항목을 넣으면 상세 페이지에 책 넘기기 뷰어가 나타납니다.
+  flipbook이 없는 작품은 영상과 이미지만 보입니다.
   - pages: 표지 → 본문 → 뒷표지 순서의 이미지 경로 배열 (표지는 첫 번째, 뒷표지는 마지막)
   - pageRatio: 한 페이지의 [가로, 세로] 비율. 실제 원고 비율과 맞춰 주세요. 기본값 [3, 4]
   - 페이지 수가 홀수이면 마지막에 빈 페이지가 자동으로 붙습니다.
@@ -19,8 +25,12 @@ const projects = [
     categoryLabel: "PICTURE BOOK",
     year: 2026,
     thumbnail: "images/TTDN-t.jpg",
-    hero: "images/TTDN-t.jpg",
-    galleryImages: ["images/TTDN-logo.png", "images/TTDN-cha1.png", "images/TTDN-cha2.png", "images/TTDN-cha3.png"],
+    galleryImages: ["images/TTDN-logo.png", 
+      "images/TTDN1.jpg",
+      "images/TTDN2.jpg",
+      "images/TTDN3.jpg",
+      "images/TTDN4.jpg"
+    ],
     flipbook: {
       pageRatio: [1, 1],
       pages: [
@@ -49,7 +59,7 @@ const projects = [
         "images/book/TTDN23.png",
         "images/book/TTDN24.png",
         "images/book/TTDN25.png",
-        "images/book/TTDN26.png",        
+        "images/book/TTDN26.png",
         "images/book/TTDN27.png",
         "images/book/TTDN28.png",
         "images/book/TTDN29.png",
@@ -71,7 +81,7 @@ const projects = [
         "images/book/TTDN45.png",
         "images/book/TTDN46.png",
         "images/book/TTDN47.png",
-        "images/book/TTDN48.png" 
+        "images/book/TTDN48.png"
       ]
     },
     description: "어두운 밤 숲속에서 길을 잃은 소녀가 두 명의 조력자를 만나며 두려움을 이겨내는 과정을 담은 그림책 프로젝트입니다. 타인에게 받은 위로가 스스로를 지키는 힘으로 이어지는 이야기를 그렸습니다.",
@@ -86,11 +96,8 @@ const projects = [
     categoryLabel: "BRANDING",
     year: 2026,
     thumbnail: "images/MORAK-t-01.jpg",
-    hero: "images/MORAK-1.png",
-    galleryImages: ["images/MORAK-pic.jpg"],
-    videos: [
-       "videos/MORAK-ani.mp4",
-     ],
+    galleryImages: ["images/MR1.png","images/MR2.png","images/MR3.png"],
+    videos: ["videos/MORAK-ani.mp4"],
     flipbook: {
       pageRatio: [3, 4],
       pages: [
@@ -134,19 +141,26 @@ const projects = [
     },
     description: "모락은 자신의 감정을 이해하고 표현하도록 돕는 캐릭터 브랜딩 프로젝트입니다. 따뜻한 불씨를 모티프로 브랜드 아이덴티티와 캐릭터, 다양한 응용물을 디자인했습니다.",
     role: "브랜드 기획 · 아이덴티티 · 캐릭터",
-    tools: "Illustrator · Photoshop · Clip Studio · After Effect",
+    tools: "Illustrator · Photoshop · Clip Studio · After Effects",
     type: "졸업전시 작품"
   },
 
   {
-    id: "The Oven Exodus",
+    id: "the-oven-exodus",
+    oldIds: ["The Oven Exodus"],
     title: "오븐을 나선 빵 The Oven Exodus",
     category: "book",
     categoryLabel: "PICTURE BOOK",
     year: 2025,
     thumbnail: "images/TOE-t.png",
-    hero: "images/TOE-t.png",
-    galleryImages: ["images/project-placeholder-2.svg", "images/project-placeholder-3.svg"],
+    galleryImages: ["images/TOE1.jpg",
+    "images/TOE2.jpg",
+  "images/TOE3.jpg",
+"images/TOE4.jpg",
+"images/TOE5.jpg",
+"images/TOE6.jpg",
+"images/TOE7.jpg"
+], 
     flipbook: {
       pageRatio: [3, 4],
       pages: [
@@ -180,70 +194,118 @@ const projects = [
         "images/book/TOE28.png"
       ]
     },
-    description: "어두운 밤 숲속에서 길을 잃은 소녀가 세 명의 친구를 만나며 두려움을 이겨내는 과정을 담은 그림책 프로젝트입니다. 타인에게 받은 위로가 스스로를 지키는 힘으로 이어지는 이야기를 그렸습니다.",
+    description: "익숙하고 안전한 공간을 벗어나는 것에 두려움을 느끼던 내가 빵집 아르바이트를 통해 새로운 환경과 사람들을 만나고, 다양한 경험 속에서 조금씩 성장해 가는 과정을 담은 그림 에세이. 오븐과 빵이라는 은유적인 소재를 활용해 낯선 세상에 대한 두려움과 그 너머에서 발견한 작은 용기를 따뜻하고 유쾌하게 풀어냈다.",
     role: "기획 · 일러스트 · 편집",
-    tools: "Procreate · Photoshop · InDesign",
+    tools: "Clip Studio · InDesign",
     type: "3학년 학기작"
   },
 
   {
-    id: "Finding A Star",
+    id: "finding-a-star",
+    oldIds: ["Finding A Star"],
     title: "별을 찾아서 Finding A Star",
     category: "motion",
     categoryLabel: "MOTION",
     year: 2025,
     thumbnail: "images/FAS-t.png",
-    hero: "images/FAS-main.png",
-    galleryImages: ["images/FAS-con.gif"],
-    videos: [
-       "videos/FAS.mp4",
-     ],
-    description: "형태와 리듬, 타이포그래피의 움직임을 탐구한 모션그래픽 실험 프로젝트입니다. 시간에 따라 변화하는 시각 요소의 인상을 연구했습니다.",
-    role: "모션 디자인 · 영상 편집",
-    tools: "After Effects · Premiere Pro",
+    galleryImages: ["images/FAS-con.gif",
+      "images/FAS2.jpg",
+      "images/FAS3.jpg",
+      "images/FAS4.jpg",
+      "images/FAS5.jpg",
+      "images/FAS6.jpg",
+      "images/FAS7.jpg",
+      "images/FAS8.jpg",
+      "images/FAS9.jpg",
+      "images/FAS10.jpg",
+      "images/FAS11.jpg",
+      "images/FAS12.jpg",
+      "images/FAS13.jpg",
+      "images/FAS14.jpg",
+      "images/FAS15.jpg",
+      "images/FAS16.jpg",
+      "images/FAS17.jpg",
+      "images/FAS18.jpg",
+      "images/FAS19.jpg",
+      "images/FAS20.jpg",
+      "images/FAS21.jpg",
+      "images/FAS22.jpg",
+      "images/FAS23.jpg"
+    ],
+    videos: ["videos/FAS.mp4"],
+    description: "소중한 별을 잃어버린 요정이 별을 되찾기 위해 떠나는 짧은 모험을 그린 2D 애니메이션. 신비로운 숲을 배경으로 주인공이 마주하는 두려움과 이를 극복하는 과정을 따뜻하고 동화적인 분위기로 표현했다. 누구에게나 잃고 싶지 않은 소중한 가치가 있다는 메시지를 통해, 그것을 지키기 위해 한 걸음 내딛는 용기의 의미를 전하고자 했다.",
+    role: "기획 · 스토리보드 · 캐릭터 디자인 · 영상 편집",
+    tools: "Illustrator · Photoshop · Clip Studio · After Effects",
     type: "3학년 학기작"
   },
 
   {
-    id: "Super Shy",
+    id: "super-shy",
+    oldIds: ["Super Shy"],
     title: "슈퍼 사이 Super Shy",
     category: "motion",
     categoryLabel: "MOTION",
     year: 2024,
     thumbnail: "images/SS-t.png",
-    hero: "images/SS-t.png",
-    galleryImages: ["images/project-placeholder-3.svg"],
-        videos: [
-       "videos/SS.mp4",
-     ],
-    description: "성격과 이야기를 가진 캐릭터를 만들고 표정과 동작, 색을 통해 캐릭터의 세계관을 확장한 일러스트레이션 프로젝트입니다.",
-    role: "캐릭터 디자인 · 일러스트",
-    tools: "Procreate · Illustrator",
-    type: "Character Design"
+    galleryImages: ["images/SS1.jpg",
+    "images/SS2.jpg",
+    "images/SS3.jpg",
+    "images/SS4.jpg",
+    "images/SS5.jpg",
+    "images/SS6.jpg",
+    "images/SS7.jpg",
+  ],
+    videos: ["videos/SS.mp4"],
+    description: "뉴진스(NewJeans)의 「Super Shy」를 바탕으로 제작한 2D 뮤직비디오. 좋아하는 소년에게 마음을 전하고 싶지만 수줍음 때문에 망설이는 소녀의 짝사랑을 그렸다. 소녀의 설레는 감정과 서툰 행동을 경쾌하고 발랄한 연출로 표현했으며, 마지막에는 소년 역시 소녀를 좋아하고 있었다는 반전을 통해 사랑의 설렘을 유쾌하게 담아냈다.",
+    role: "기획 · 스토리보드 · 캐릭터 디자인 · 일러스트 · 영상 편집",
+    tools: "Clip Studio · Illustrator · After Effects",
+    type: "2학년 학기작"
   },
   {
-    id: "Angel Series",
+    id: "angel-series",
+    oldIds: ["Angel Series"],
     title: "천사 연작 Angel Series",
     category: "illust",
     categoryLabel: "ILLUSTRATION",
     year: 2024,
     thumbnail: "images/AS-t.png",
-    hero: "images/AS-t.png",
-    galleryImages: ["images/AS-1.jpg", "images/AS-2.jpg", "images/AS-3.jpg"],
-    description: "색과 형태, 글자의 조합을 실험하며 시각 언어의 가능성을 탐색한 그래픽 디자인 작업입니다.",
-    role: "그래픽 디자인",
-    tools: "Illustrator · Photoshop",
-    type: "Graphic Design"
+    galleryImages: ["images/ANGEL1.jpg", "images/ANGEL2.jpg","images/ANGEL3.jpg","images/ANGEL4.jpg",
+    ],
+    flipbook: {
+      pageRatio: [2480, 3508],
+      pages: [
+        "images/book/AS-1.jpg",
+        "images/book/AS-2.jpg",
+        "images/book/AS-3.jpg"
+      ]
+    },
+    description: "천사를 주인공으로 한 3부작 그림 연작. 탄생, 만남, 재탄생의 세 단계를 통해 보호받으며 세상에 태어난 존재가 새로운 경험을 거쳐 성장하고, 마침내 누군가를 감싸는 보호자로 거듭나는 과정을 표현했다. 천사의 모습을 통해 미숙했던 어린 시절의 나와 앞으로 닮고 싶은 어른의 모습을 투영했으며, 따뜻한 보호와 성장의 의미를 담아냈다.",
+    role: "일러스트",
+    tools: "싸인펜, 켄트지 (수작업)",
+    type: "3학년 학기작"
   },
   {
-    id: "little-stories",
+    id: "playpedia",
+    oldIds: ["little-stories"],
     title: "우리 동네 놀이도감 Playpedia",
     category: "book",
     categoryLabel: "PICTURE BOOK",
     year: 2024,
     thumbnail: "images/PPA.png",
-    hero: "images/PPA.png",
-    galleryImages: ["images/project-placeholder-1.svg", "images/project-placeholder-2.svg"],
+    galleryImages: ["images/PPA1.jpg",
+    "images/PPA2.jpg",
+    "images/PPA3.jpg",
+    "images/PPA4.jpg",
+    "images/PPA5.jpg",
+    "images/PPA6.jpg",
+    "images/PPA7.jpg",
+    "images/PPA8.jpg",
+    "images/PPA9.jpg",
+    "images/PPA10.jpg",
+    "images/PPA11.jpg",
+    "images/PPA12.jpg",
+    "images/PPA13.jpg"
+  ], 
     flipbook: {
       pageRatio: [2480, 1748],
       pages: [
@@ -269,9 +331,9 @@ const projects = [
         "images/book/PPA20.png"
       ]
     },
-    description: "짧은 장면과 이미지의 연결을 통해 작은 이야기를 전달하는 책 작업입니다. 페이지의 흐름과 이미지의 호흡을 중심으로 구성했습니다.",
+    description: "서울 상계 8동을 배경으로, 놀이터가 아닌 일상적인 공간을 아이들이 어떻게 놀이 공간으로 활용하는지 기록한 지역 아카이빙 인쇄물. 어른들에게는 익숙하고 평범한 장소도 아이들의 시선에서는 새로운 놀이터가 될 수 있다는 점에 주목했다. 아이들의 자유로운 상상력과 놀이 방식을 통해 우리가 무심코 지나쳤던 동네의 새로운 모습을 발견하고자 했다.",
     role: "스토리 · 일러스트 · 편집",
-    tools: "Procreate · InDesign",
+    tools: "Clip Studio · InDesign",
     type: "Book Project"
   }
 ];

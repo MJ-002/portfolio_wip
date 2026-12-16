@@ -1,3 +1,11 @@
+/* 큰 제목용 글꼴 (엄마까투리체) */
+@font-face {
+    font-family: 'Eommakkaturi';
+    src: url('https://gcore.jsdelivr.net/gh/projectnoonnu/noonfonts_13@1.0/Katuri.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
 /* ------------------------------
    BASE
 ------------------------------ */
@@ -13,6 +21,7 @@
   --pink: #f3c9d5;
   --font-main: "Nunito", "Noto Sans KR", sans-serif;
   --font-mono: "DM Mono", monospace;
+  --font-title: "Eommakkaturi", "Nunito", "Noto Sans KR", sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -22,6 +31,8 @@ body {
   color: var(--ink);
   font-family: var(--font-main);
   -webkit-font-smoothing: antialiased;
+  word-break: keep-all; /* 한글이 단어 중간에서 끊기지 않게 */
+  overflow-wrap: break-word;
 }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; }
@@ -250,7 +261,7 @@ body.fb-lock { overflow: hidden; }
   .works-section { padding: 55px 0 70px; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
   .filter-list { gap: 3px; }
-  .filter-btn { padding: 8px 10px; font-size: 8px; }
+  .filter-btn { padding: 8px 10px; font-size: 9px; }
   .gallery { grid-template-columns: 1fr 1fr; gap: 30px 12px; padding-top: 22px; }
   .card-title { font-size: 13px; }
   .card-year { font-size: 9px; }
@@ -291,3 +302,271 @@ body.fb-lock { overflow: hidden; }
   height: auto;
   background: #000;
 }
+
+
+/* ------------------------------
+   보완 (접근성 · 키보드 · 로딩)
+------------------------------ */
+/* 키보드(Tab)로 이동할 때 보이는 포커스 표시 */
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 2px;
+}
+.search-box:focus-within { border-bottom-color: var(--ink); }
+.search-box input:focus-visible { outline: 0; }
+.card-link:focus-visible { outline-offset: 6px; }
+.card-link:focus-visible .card-image-wrap img { transform: scale(1.045); }
+.card-link:focus-visible .card-image-wrap::after { opacity: 1; transform: translateY(0); }
+a.scroll-cue:hover { color: var(--ink); }
+
+/* 본문 바로가기 (Tab 키를 누르면 나타남) */
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 2000;
+  padding: 10px 14px; border-radius: 30px; background: var(--ink); color: #fff;
+  font: 11px var(--font-mono); transition: top .2s;
+}
+.skip-link:focus { top: 12px; }
+
+/* 상세 페이지 하단: MORE WORKS + 다음 작품 */
+.detail-next { gap: 24px; }
+.detail-next > div { display: flex; flex-direction: column; gap: 8px; }
+.detail-next .eyebrow { margin: 0; }
+.detail-next-project { text-align: right; transition: color .2s; }
+.detail-next-project span { display: block; margin-bottom: 8px; color: var(--muted); font: 10px var(--font-mono); letter-spacing: .1em; font-weight: 400; }
+.detail-next a:hover { color: var(--orange); }
+
+/* 플립북 이미지: 불러오는 동안 종이색, 다 불러오면 부드럽게 나타남 */
+.fb-face { background: #f5f2ea; }
+.fb-face img { opacity: 0; transition: opacity .35s ease; }
+.fb-face img.is-loaded { opacity: 1; }
+
+@media (max-width: 600px) {
+  .detail-next { flex-direction: column; align-items: flex-start; }
+  .detail-next-project { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card-image-wrap img, .card-image-wrap::after, .fb-face img { transition: none; }
+}
+
+
+/* ------------------------------
+   상세 페이지: 대표 이미지 없이 바로 작품 보여 주기 + 배경과 같은 색
+------------------------------ */
+.detail-media { display: flex; flex-direction: column; gap: 24px; }
+.detail-media > .detail-videos, .detail-media > .detail-gallery { margin-top: 0; }
+/* 플립북·영상·이미지 뒤의 진한 상자 색을 없애고 페이지 배경과 같은 색으로 */
+.flipbook { background: transparent; }
+.fb-face, .fb-blank { background: var(--paper); }
+.detail-videos video { background: transparent; }
+.detail-gallery img, .detail-hero-image { background: transparent; }
+/* 책장을 눌러서 넘길 수 있다는 표시 */
+.fb-leaf .fb-face { cursor: pointer; }
+
+/* ------------------------------
+   3차 수정
+------------------------------ */
+/* 상단 바를 항상 화면 위에 고정 */
+.site-header {
+  position: sticky; top: 0; z-index: 500;
+  background: var(--paper);
+  /* 화면 양옆 여백까지 같은 색으로 덮어서 아래 내용이 비치지 않게 */
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax);
+}
+/* '작품 목록' 등으로 이동할 때 고정된 상단 바에 가려지지 않게 */
+html { scroll-padding-top: 86px; }
+@media (max-width: 600px) {
+  html { scroll-padding-top: 70px; }
+}
+/* 확대한 플립북은 상단 바보다 위에 */
+.flipbook.is-zoom { z-index: 1000; }
+
+/* 작품 페이지 이미지는 한 줄에 하나씩 */
+.detail-gallery { grid-template-columns: 1fr; }
+
+/* ------------------------------
+   4차 수정: 큰 제목 글꼴 교체
+   (작은 설명 글씨와 DM Mono 라벨은 그대로)
+------------------------------ */
+.intro h1,
+.section-heading h2,
+.card-title,
+.about-copy h1,
+.about-block h2,
+.contact-card h2,
+.detail-heading h1,
+.detail-next a,
+.not-found h1 {
+  font-family: var(--font-title);
+  font-weight: normal;      /* 이 글꼴은 굵기가 하나뿐이라 억지로 굵게 만들지 않음 */
+  letter-spacing: -.02em;   /* Nunito에 맞춰 좁혀 둔 자간을 조금 풀어 줌 */
+}
+.intro h1, .about-copy h1, .contact-card h2 { line-height: 1.25; }
+.detail-heading h1, .about-block h2 { line-height: 1.1; }
+/* 제목 옆 장식 기호(✻)는 원래 글꼴 그대로 */
+.heading-star, .about-copy h1 i { font-family: var(--font-main); }
+
+/* ------------------------------
+   5차 수정
+------------------------------ */
+/* 로고, WHAT I DO 목록, 푸터도 제목 글꼴로 */
+.wordmark,
+.field-list li,
+.site-footer {
+  font-family: var(--font-title);
+  font-weight: normal;
+  letter-spacing: 0;
+}
+.site-footer { font-size: 12px; }   /* 9px은 이 글꼴로 너무 작아서 조금 키움 */
+.field-list li b { font-family: var(--font-main); }  /* 줄 끝 ✳ 기호는 원래 글꼴 */
+
+/* 토끼 그림(images/bubble.png)을 엇갈리게 반복한 배경 패턴
+   - 패턴 파일: images/bubble-pattern.png (토끼 두 마리를 반 칸씩 어긋나게, 연하게 배치)
+   - 크기는 background-size, 진하기는 패턴 파일에 들어 있음 */
+body { background-color: var(--paper); }
+/* 7차 수정: 스크롤해도 무늬는 화면에 그대로 멈춰 있고 내용만 위로 지나가게
+   (아이폰에서도 되도록 background-attachment: fixed 대신 고정된 층을 깔아 둠) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: url("../images/bubble-pattern.png");
+  background-size: 180px 180px;
+  background-repeat: repeat;
+}
+/* 상단 바는 글씨가 잘 보이도록 패턴 없이 종이색 그대로 */
+
+/* ------------------------------
+   6차 수정: WHAT I DO 항목을 작품 분야 링크로
+------------------------------ */
+.field-list li { display: block; padding: 0; }
+.field-list li a {
+  display: flex; align-items: center; gap: 13px; padding: 12px 0;
+  transition: color .2s, padding-left .2s;
+}
+.field-list li b { transition: transform .3s ease; }
+.field-list li a:hover, .field-list li a:focus-visible { color: #fd8f80; padding-left: 6px; }
+.field-list li a:hover b, .field-list li a:focus-visible b { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) {
+  .field-list li a, .field-list li b { transition: none; }
+}
+
+/* ------------------------------
+   8차 수정: 작품 이미지 확대 보기
+------------------------------ */
+.detail-gallery img { cursor: zoom-in; transition: opacity .2s; }
+.detail-gallery img:hover { opacity: .92; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 1100;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 60px 2vw 44px; background: #24231f;
+}
+.lightbox[hidden] { display: none; }
+.lb-figure { margin: 0; flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.lb-img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: default; }
+.lb-close, .lb-nav {
+  border: 1px solid #fbfaf6; border-radius: 30px; background: transparent; color: #fbfaf6;
+  font: 10px var(--font-mono); cursor: pointer; transition: background .2s, color .2s;
+}
+.lb-close { position: absolute; top: 14px; right: 18px; padding: 9px 14px; }
+.lb-nav { flex: none; width: 44px; height: 44px; font-size: 16px; }
+.lb-close:hover, .lb-nav:hover { background: #fbfaf6; color: var(--ink); }
+.lb-count { position: absolute; bottom: 14px; left: 0; right: 0; margin: 0; text-align: center; color: #cfccc2; font: 10px var(--font-mono); }
+@media (max-width: 600px) {
+  .lightbox { padding: 56px 8px 64px; gap: 0; }
+  .lb-nav { position: absolute; bottom: 10px; width: 40px; height: 40px; }
+  .lb-prev { left: 16px; }
+  .lb-next { right: 16px; }
+}
+
+/* ------------------------------
+   9차 수정: 플립북 페이지 바로가기
+------------------------------ */
+.flipbook { position: relative; }
+.fb-indicator {
+  border: 1px solid transparent; border-radius: 30px; background: transparent;
+  padding: 8px 12px; cursor: pointer; transition: border-color .2s, color .2s;
+}
+.fb-indicator:hover, .fb-indicator[aria-expanded="true"] { border-color: var(--line); color: var(--ink); }
+.fb-indicator:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.fb-indicator-caret { color: var(--orange); }
+.flipbook.is-zoom .fb-indicator:hover,
+.flipbook.is-zoom .fb-indicator[aria-expanded="true"] { border-color: #6d6a62; color: #fbfaf6; }
+
+/* 바로 이동할 때는 책장이 한꺼번에 넘어가는 애니메이션 없이 */
+.flipbook.fb-instant .fb-leaf, .flipbook.fb-instant .fb-shift { transition: none !important; }
+
+.fb-jump {
+  position: absolute; inset: 0; z-index: 60;
+  display: flex; flex-direction: column;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+}
+.fb-jump[hidden] { display: none; }
+.fb-jump-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-bottom: 1px solid var(--line);
+  color: var(--muted); font: 10px var(--font-mono); letter-spacing: .1em;
+}
+.fb-jump-close {
+  padding: 8px 13px; border: 1px solid var(--ink); border-radius: 30px; background: transparent;
+  color: var(--ink); font: 10px var(--font-mono); cursor: pointer;
+}
+.fb-jump-close:hover { background: var(--ink); color: #fff; }
+.fb-jump-grid {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px;
+  align-content: start; padding: 18px;
+}
+.fb-jump-item {
+  display: flex; flex-direction: column; gap: 7px; padding: 6px;
+  border: 1px solid transparent; border-radius: 10px; background: transparent; cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.fb-jump-item:hover { border-color: var(--line); background: rgba(255,255,255,.6); }
+.fb-jump-item.is-current { border-color: var(--orange); }
+.fb-jump-item:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.fb-jump-pages { display: grid; grid-template-columns: 1fr 1fr; width: 100%; background: #eeeae1; overflow: hidden; border-radius: 3px; }
+.fb-jump-pages img, .fb-jump-pages i { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fb-jump-empty { background: var(--paper); }
+.fb-jump-blank { background: #f5f2ea; }
+.fb-jump-label { color: var(--muted); font: 9px var(--font-mono); letter-spacing: .08em; text-align: center; }
+.fb-jump-item.is-current .fb-jump-label { color: var(--orange); }
+
+/* 확대 화면에서는 어두운 색으로 */
+.flipbook.is-zoom .fb-jump { inset: 52px 2vw 70px; background: #2e2d28; border-color: #45433d; }
+.flipbook.is-zoom .fb-jump-head { border-color: #45433d; color: #cfccc2; }
+.flipbook.is-zoom .fb-jump-close { border-color: #fbfaf6; color: #fbfaf6; }
+.flipbook.is-zoom .fb-jump-close:hover { background: #fbfaf6; color: var(--ink); }
+.flipbook.is-zoom .fb-jump-item:hover { border-color: #5a5850; background: rgba(255,255,255,.05); }
+.flipbook.is-zoom .fb-jump-label { color: #cfccc2; }
+
+@media (max-width: 600px) {
+  .fb-jump-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; padding: 12px; }
+  .fb-jump { min-height: 320px; }
+  .fb-indicator { padding: 8px 6px; }
+}
+
+/* 토끼 배경 층을 그래픽 카드가 그리도록 해서 스크롤이 버벅이지 않게 */
+body::before { will-change: transform; transform: translateZ(0); }
+
+/* ------------------------------
+   10차 수정: 확대 화면에서 한 번 더 확대/축소
+------------------------------ */
+.lightbox { touch-action: none; overflow: hidden; }
+.lb-figure { overflow: visible; }
+.lb-img { cursor: zoom-in; transform-origin: center center; transition: transform .12s ease-out; user-select: none; -webkit-user-drag: none; }
+.lightbox.is-zoomed .lb-img { cursor: grab; }
+.lightbox.is-zoomed .lb-img:active { cursor: grabbing; transition: none; }
+.lb-close, .lb-nav, .lb-tools, .lb-count { z-index: 2; }
+.lb-tools {
+  position: absolute; top: 14px; left: 18px; display: flex; align-items: center; gap: 6px;
+}
+.lb-tool {
+  min-width: 34px; height: 32px; padding: 0 10px;
+  border: 1px solid #fbfaf6; border-radius: 30px; background: rgba(36,35,31,.6); color: #fbfaf6;
+  font: 12px var(--font-mono); cursor: pointer; transition: background .2s, color .2s;
+}
+.lb-tool:hover:not(:disabled) { background: #fbfaf6; color: var(--ink); }
+.lb-tool:disabled { opacity: .3; cursor: default; }
+.lb-zoom-text { min-width: 44px; text-align: center; color: #cfccc2; font: 10px var(--font-mono); }
+.lb-nav { background: rgba(36,35,31,.6); }
+@media (prefers-reduced-motion: reduce) { .lb-img { transition: none; } }
